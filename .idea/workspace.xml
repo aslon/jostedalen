@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="addc8081-5505-4f2b-ab7c-1e80c9149789" name="Default" comment="maj tarifs.json">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/tarifs.json" beforeDir="false" afterPath="$PROJECT_DIR$/data/tarifs.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +18,7 @@
     <option name="PATCH_PATH" value="" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="285" />
+    <option name="cachedIndexableFilesCount" value="293" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileEditorManager">
@@ -135,23 +136,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0143779320410136" />
-      <entry key="MS500" value="1.4280941422732285" />
-      <entry key="S2" value="1.808881348361739" />
-      <entry key="S5" value="1.9186581420455977" />
-      <entry key="S10" value="1.958466557604175" />
-      <entry key="S30" value="1.9859593006295357" />
-      <entry key="S60" value="1.9929548331266316" />
-      <entry key="M2" value="1.9964712318961901" />
-      <entry key="M5" value="2.0035691692688493" />
-      <entry key="M10" value="2.2981152375761065" />
-      <entry key="M15" value="3.198263038421444" />
-      <entry key="M30" value="6.8671243900468735" />
-      <entry key="H1" value="11.851850726515002" />
-      <entry key="H2" value="16.03188346038547" />
-      <entry key="H4" value="18.750723792300956" />
-      <entry key="D1" value="21.454885251902827" />
-      <entry key="W1" value="23.79316492079035" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.000000000000015" />
+      <entry key="S10" value="1.0000001456573475" />
+      <entry key="S30" value="1.014377743618361" />
+      <entry key="S60" value="1.308101982469859" />
+      <entry key="M2" value="2.4595245906701644" />
+      <entry key="M5" value="4.733887679571872" />
+      <entry key="M10" value="6.111373944692793" />
+      <entry key="M15" value="6.675938834469566" />
+      <entry key="M30" value="7.3031541130028454" />
+      <entry key="H1" value="7.6424074644594056" />
+      <entry key="H2" value="7.818850378376823" />
+      <entry key="H4" value="7.9088290534149195" />
+      <entry key="D1" value="8.06216971724508" />
+      <entry key="W1" value="19.401480207894714" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -173,23 +174,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.014534600241399766" />
-      <entry key="MS500" value="0.6014730134146514" />
-      <entry key="S2" value="1.4541625935876286" />
-      <entry key="S5" value="1.7579241180569567" />
-      <entry key="S10" value="1.8745811661610736" />
-      <entry key="S30" value="1.957177032445599" />
-      <entry key="S60" value="1.9784586290686175" />
-      <entry key="M2" value="1.9891966701602732" />
-      <entry key="M5" value="2.0006506816837097" />
-      <entry key="M10" value="2.2965992122844976" />
-      <entry key="M15" value="3.19714416560983" />
-      <entry key="M30" value="6.866349579128178" />
-      <entry key="H1" value="11.851318001305144" />
-      <entry key="H2" value="16.031556208304607" />
-      <entry key="H4" value="18.750540355734792" />
-      <entry key="D1" value="21.45485083867384" />
-      <entry key="W1" value="23.793157167527824" />
+      <entry key="MS100" value="0.5176324619206888" />
+      <entry key="MS500" value="0.8766057213160351" />
+      <entry key="S2" value="0.9676116201423443" />
+      <entry key="S5" value="0.9869165458858552" />
+      <entry key="S10" value="0.9934368731405445" />
+      <entry key="S30" value="1.0120765616140512" />
+      <entry key="S60" value="1.306176209398384" />
+      <entry key="M2" value="2.4573329425411763" />
+      <entry key="M5" value="4.732157470492348" />
+      <entry key="M10" value="6.110266216055255" />
+      <entry key="M15" value="6.675135524385574" />
+      <entry key="M30" value="7.302716862049139" />
+      <entry key="H1" value="7.6421792943485976" />
+      <entry key="H2" value="7.8187338219077" />
+      <entry key="H4" value="7.908770146372852" />
+      <entry key="D1" value="8.062159696593197" />
+      <entry key="W1" value="19.40147534546434" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -420,6 +421,10 @@
       <workItem from="1791987489211" duration="6983000" />
       <workItem from="1793004524342" duration="1833000" />
       <workItem from="1794082857970" duration="926000" />
+      <workItem from="1794215338129" duration="52174000" />
+      <workItem from="1795693481041" duration="86000" />
+      <workItem from="1795693646165" duration="2021000" />
+      <workItem from="1795710248627" duration="1634000" />
     </task>
     <task id="LOCAL-00001" summary="m">
       <created>1457191775150</created>
@@ -721,7 +726,15 @@
       <option name="project" value="LOCAL" />
       <updated>1794082927971</updated>
     </task>
-    <option name="localTasksCounter" value="41" />
+    <task id="LOCAL-00041" summary="maj tarifs.json">
+      <option name="closed" value="true" />
+      <created>1794215398947</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1794215398947</updated>
+    </task>
+    <option name="localTasksCounter" value="42" />
     <servers />
   </component>
   <component name="ToolWindowManager">
