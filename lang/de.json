@@ -360,6 +360,7 @@
   "tarifs_all": "Alle Saisons",
   "tarifs_contact_msg": "F&uuml;r jedes andere Datum kontaktieren Sie uns:",
   "tarifs_comment_option": "Option ausstehend",
+  "tarifs_range": "Preise von {min} bis {max} / Woche",
   "tarifs_footnote": "* Endreinigung inklusive. Kurtaxe nicht inbegriffen: 0,99&nbsp;&euro; / Erwachsener / Nacht. Bettw&auml;sche und Handt&uuml;cher optional.",
   "back_to_top_aria": "Zur&uuml;ck nach oben",
   "section_contact_aria": "Kontakt",

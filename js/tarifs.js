@@ -11,6 +11,7 @@
     var labelBookMsg = container.getAttribute('data-label-book-msg');
     var labelFootnote = container.getAttribute('data-label-footnote');
     var labelTo = container.getAttribute('data-label-to');
+    var labelRange = container.getAttribute('data-label-range');
     var labelEmailSubject = container.getAttribute('data-label-email-subject');
     var labelEmailBody = container.getAttribute('data-label-email-body');
 
@@ -46,7 +47,12 @@
             html += '<tr class="tarif-thead-mobile"><th>' + seasonName + '</th><th>' + labelNote + ' *</th><th></th></tr>';
             html += '</thead>';
             html += '<tbody>';
-            season.weeks.forEach(function (week) {
+            if (season.price_range && labelRange) {
+                html += '<tr class="tarif-available"><td colspan="7" class="tarif-range">'
+                    + labelRange.replace('{min}', formatPrice(season.price_range[0])).replace('{max}', formatPrice(season.price_range[1]))
+                    + '</td></tr>';
+            }
+            (season.weeks || []).forEach(function (week) {
                 var start = week[0];
                 var end = week[1];
                 var price = week[2];

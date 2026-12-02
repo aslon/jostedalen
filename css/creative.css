@@ -1573,3 +1573,10 @@ img::selection {
 body {
   -webkit-tap-highlight-color: #1a1a1a;
 }
+
+.tarifs-table .tarif-range {
+    text-align: center;
+    font-weight: 700;
+    font-size: 17px;
+    padding: 16px 8px;
+}

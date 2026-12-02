@@ -360,6 +360,7 @@
   "tarifs_all": "All seasons",
   "tarifs_contact_msg": "For any other date, contact us:",
   "tarifs_comment_option": "Option pending",
+  "tarifs_range": "Rates from {min} to {max} / week",
   "tarifs_footnote": "* End-of-stay cleaning included. Tourist tax not included: &euro;0.99 / adult / night. Bed linen and towels available as an option.",
   "back_to_top_aria": "Back to top",
   "section_contact_aria": "Contact",
