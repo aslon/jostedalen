@@ -20,7 +20,8 @@
         "fr": "HIVER 2026-2027",
         "en": "WINTER 2026-2027",
         "nl": "WINTER 2026-2027",
-        "de": "WINTER 2026-2027"
+        "de": "WINTER 2026-2027",
+        "es": "INVIERNO 2026-2027"
       },
       "weeks": [
         ["2026-12-19", "2026-12-26", null],
@@ -49,7 +50,8 @@
         "en": "SUMMER 2027",
         "nl": "ZOMER 2027",
         "de": "SOMMER 2027",
-        "it": "ESTATE 2027"
+        "it": "ESTATE 2027",
+        "es": "VERANO 2027"
       },
       "price_range": [1990, 2990],
       "weeks": []
@@ -60,7 +62,8 @@
         "en": "WINTER 2027-2028",
         "nl": "WINTER 2027-2028",
         "de": "WINTER 2027-2028",
-        "it": "INVERNO 2027-2028"
+        "it": "INVERNO 2027-2028",
+        "es": "INVIERNO 2027-2028"
       },
       "price_range": [1990, 6390],
       "weeks": []

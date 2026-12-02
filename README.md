@@ -87,5 +87,5 @@ Location à la semaine (samedi au samedi) en haute saison. Week-end possible au 
 
 ---
 
-Site disponible en 5 langues :
-[Français](https://www.location-chalet-jostedalen.com/) · [English](https://www.location-chalet-jostedalen.com/en/) · [Nederlands](https://www.location-chalet-jostedalen.com/nl/) · [Deutsch](https://www.location-chalet-jostedalen.com/de/) · [Italiano](https://www.location-chalet-jostedalen.com/it/)
+Site disponible en 6 langues :
+[Français](https://www.location-chalet-jostedalen.com/) · [English](https://www.location-chalet-jostedalen.com/en/) · [Nederlands](https://www.location-chalet-jostedalen.com/nl/) · [Deutsch](https://www.location-chalet-jostedalen.com/de/) · [Italiano](https://www.location-chalet-jostedalen.com/it/) · [Español](https://www.location-chalet-jostedalen.com/es/)

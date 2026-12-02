@@ -8,16 +8,17 @@
 (function () {
   'use strict';
 
-  var SUPPORTED_LANGS = ['fr', 'en', 'nl', 'de', 'it'];
+  var SUPPORTED_LANGS = ['fr', 'en', 'nl', 'de', 'it', 'es'];
   var DEFAULT_LANG = 'fr';
   var STORAGE_KEY = 'chalet_lang_pref';
 
   var LANG_NAMES = {
-    fr: { en: 'anglais', nl: 'n\u00e9erlandais', de: 'allemand', it: 'italien', fr: 'fran\u00e7ais' },
-    en: { fr: 'French', nl: 'Dutch', de: 'German', it: 'Italian', en: 'English' },
-    nl: { fr: 'Frans', en: 'Engels', de: 'Duits', it: 'Italiaans', nl: 'Nederlands' },
-    de: { fr: 'Franz\u00f6sisch', en: 'Englisch', nl: 'Niederl\u00e4ndisch', it: 'Italienisch', de: 'Deutsch' },
-    it: { fr: 'francese', en: 'inglese', nl: 'olandese', de: 'tedesco', it: 'italiano' }
+    fr: { en: 'anglais', nl: 'n\u00e9erlandais', de: 'allemand', it: 'italien', es: 'espagnol', fr: 'fran\u00e7ais' },
+    en: { fr: 'French', nl: 'Dutch', de: 'German', it: 'Italian', es: 'Spanish', en: 'English' },
+    nl: { fr: 'Frans', en: 'Engels', de: 'Duits', it: 'Italiaans', es: 'Spaans', nl: 'Nederlands' },
+    de: { fr: 'Franz\u00f6sisch', en: 'Englisch', nl: 'Niederl\u00e4ndisch', it: 'Italienisch', es: 'Spanisch', de: 'Deutsch' },
+    it: { fr: 'francese', en: 'inglese', nl: 'olandese', de: 'tedesco', es: 'spagnolo', it: 'italiano' },
+    es: { fr: 'franc\u00e9s', en: 'ingl\u00e9s', nl: 'neerland\u00e9s', de: 'alem\u00e1n', it: 'italiano', es: 'espa\u00f1ol' }
   };
 
   function getCurrentLang() {

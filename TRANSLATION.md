@@ -7,10 +7,12 @@ lang/
 ├── fr.json   # Français (langue par défaut)
 ├── en.json   # English
 ├── nl.json   # Nederlands
-└── de.json   # Deutsch
+├── de.json   # Deutsch
+├── it.json   # Italiano
+└── es.json   # Español
 ```
 
-Chaque fichier JSON contient ~155 clés de traduction. La structure est identique dans les 4 fichiers.
+Chaque fichier JSON contient ~450 clés de traduction. La structure est identique dans les 6 fichiers.
 
 ## Modifier une traduction existante
 
@@ -31,6 +33,8 @@ python3 -m http.server 8080
 # Ouvrir http://localhost:8080/en/ (EN)
 # Ouvrir http://localhost:8080/nl/ (NL)
 # Ouvrir http://localhost:8080/de/ (DE)
+# Ouvrir http://localhost:8080/it/ (IT)
+# Ouvrir http://localhost:8080/es/ (ES)
 ```
 
 ## Ajouter du contenu traduisible
@@ -48,7 +52,7 @@ Exemples :
 
 ### Étape 2 : Ajouter la traduction dans chaque langue
 
-Ajouter la clé dans **les 4 fichiers** `lang/*.json` :
+Ajouter la clé dans **les 6 fichiers** `lang/*.json` :
 
 ```json
 // lang/fr.json
@@ -62,6 +66,12 @@ Ajouter la clé dans **les 4 fichiers** `lang/*.json` :
 
 // lang/de.json
 "ma_nouvelle_cle": "Text auf Deutsch"
+
+// lang/it.json
+"ma_nouvelle_cle": "Testo in italiano"
+
+// lang/es.json
+"ma_nouvelle_cle": "Texto en español"
 ```
 
 ### Étape 3 : Rebuilder
@@ -92,7 +102,7 @@ Si une clé est manquante, le script affiche un WARNING avec le nom du placehold
 4. Ajouter `"xx"` dans la liste `LANGUAGES` de `build.py` :
 
 ```python
-LANGUAGES = ["fr", "en", "nl", "de", "xx"]
+LANGUAGES = ["fr", "en", "nl", "de", "it", "es", "xx"]
 ```
 
 5. Ajouter le lien dans le dropdown de `src/template.html` :
@@ -101,13 +111,17 @@ LANGUAGES = ["fr", "en", "nl", "de", "xx"]
 <li><a class="dropdown-item" href="/xx/" data-lang="xx">Nom de la langue</a></li>
 ```
 
-6. Ajouter `"xx"` dans `SUPPORTED_LANGS` de `js/lang-switcher.js` :
+6. Dans `js/lang-switcher.js`, ajouter `"xx"` dans `SUPPORTED_LANGS` et compléter `LANG_NAMES` (nom de la nouvelle langue dans chaque langue + une entrée `xx` avec les noms de toutes les langues) :
 
 ```javascript
-var SUPPORTED_LANGS = ['fr', 'en', 'nl', 'de', 'xx'];
+var SUPPORTED_LANGS = ['fr', 'en', 'nl', 'de', 'it', 'es', 'xx'];
 ```
 
-7. Lancer `python3 build.py`
+7. Ajouter la traduction dans `src/404-template.html` (objet `translations` + regex de détection du chemin)
+
+8. Ajouter le nom de chaque saison en `xx` dans `data/tarifs.json` (sinon le nom FR est affiché)
+
+9. Lancer `python3 build.py` puis `node --test tests/*.test.js` (ajouter `xx/index.html` dans `tests/build.test.js`)
 
 ## Référence des clés
 
@@ -119,6 +133,7 @@ var SUPPORTED_LANGS = ['fr', 'en', 'nl', 'de', 'xx'];
 | `og_locale` | Open Graph locale | `fr_FR` |
 | `lang_code` | Code langue | `fr` |
 | `lang_name` | Nom affiché dans le dropdown | `Français` |
+| `lang_url_prefix` | Préfixe d'URL (vide pour FR) | `` |
 | `canonical_url` | URL canonique | `https://www.location-chalet-jostedalen.com/` |
 
 ### SEO & Meta
@@ -173,12 +188,26 @@ Les clés suivent le format `section_xxx_yyy` :
 - `photo_alt_1` à `photo_alt_18` → Textes alternatifs des photos
 - `contact_*` → Section contact
 
-### Messages WhatsApp / SMS
+### Messages pré-remplis
+
+**Messages envoyés au propriétaire** : en **français dans `fr.json`**, en **anglais dans toutes les autres langues**.
 
 | Clé | Attention |
 |-----|-----------|
-| `contact_whatsapp_message` | Doit être URL-encodé (`%20` pour espace, `%2C` pour virgule) |
-| `contact_sms_message` | Idem |
+| `contact_whatsapp_message`, `contact_sms_message` | Doit être URL-encodé (`%20` pour espace, `%2C` pour virgule) |
+| `contact_email_subject`, `contact_email_body` | Idem |
+| `tarifs_book_msg`, `tarifs_email_subject`, `tarifs_email_body` | Texte brut, `{start}` / `{end}` remplacés par les dates |
+| `tarifs_range_msg`, `tarifs_range_email_subject` | Texte brut, `{season}` remplacé par le nom de la saison |
+
+**Messages de partage** (`share_text`, `share_email_subject`, `share_email_body`) : dans la langue du fichier, URL-encodés.
+
+### Tableau des tarifs
+
+| Clé | Contenu |
+|-----|---------|
+| `tarifs_range` | Ligne de fourchette de prix, `{min}` / `{max}` remplacés par les prix |
+| `tarifs_range_contact` | « Nous contacter » sous la fourchette |
+| `tarifs_comment_option` | Badge « Option en cours » |
 
 ### llms.txt
 
@@ -189,9 +218,9 @@ Toutes les clés commençant par `llms_` sont utilisées dans le fichier `llms.t
 - `index.html` → généré depuis `src/template.html` + `lang/fr.json`
 - `en/index.html` → généré depuis `src/template.html` + `lang/en.json`
 - `nl/index.html` → idem NL
-- `de/index.html` → idem DE
-- `llms.txt`, `en/llms.txt`, `nl/llms.txt`, `de/llms.txt` → générés depuis `src/llms-template.txt`
-- `sitemap.xml` → généré avec hreflang pour les 4 langues
+- `de/index.html`, `it/index.html`, `es/index.html` → idem DE, IT, ES
+- `llms.txt`, `en/llms.txt`, `nl/llms.txt`, `de/llms.txt`, `it/llms.txt`, `es/llms.txt` → générés depuis `src/llms-template.txt`
+- `sitemap.xml` → généré avec hreflang pour les 6 langues
 - `404.html` → copié depuis `src/404-template.html` (multilingue via JS)
 
 ## Consentement cookies (GDPR)

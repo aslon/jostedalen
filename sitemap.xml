@@ -11,6 +11,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
   </url>
   <url>
@@ -23,6 +24,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
   </url>
   <url>
@@ -35,6 +37,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
   </url>
   <url>
@@ -47,6 +50,7 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
   </url>
   <url>
@@ -59,6 +63,20 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
+  </url>
+  <url>
+    <loc>https://www.location-chalet-jostedalen.com/es/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.location-chalet-jostedalen.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.location-chalet-jostedalen.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.location-chalet-jostedalen.com/nl/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.location-chalet-jostedalen.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.location-chalet-jostedalen.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.location-chalet-jostedalen.com/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.location-chalet-jostedalen.com/"/>
   </url>
 </urlset>

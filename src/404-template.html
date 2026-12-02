@@ -78,6 +78,12 @@
                 message: "La pagina che stai cercando non esiste o è stata spostata.",
                 back: "Torna alla homepage",
                 href: "/it/"
+            },
+            es: {
+                title: "Página no encontrada",
+                message: "La página que busca no existe o ha sido trasladada.",
+                back: "Volver a la página de inicio",
+                href: "/es/"
             }
         };
 
@@ -90,7 +96,7 @@
 
             // Check URL path
             var path = window.location.pathname;
-            var match = path.match(/^\/(en|nl|de|it)\//);
+            var match = path.match(/^\/(en|nl|de|it|es)\//);
             if (match) return match[1];
 
             // Check browser language

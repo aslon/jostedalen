@@ -23,7 +23,7 @@ except ImportError:
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DOMAIN = "https://www.location-chalet-jostedalen.com"
-LANGUAGES = ["fr", "en", "nl", "de", "it"]
+LANGUAGES = ["fr", "en", "nl", "de", "it", "es"]
 DEFAULT_LANG = "fr"
 
 

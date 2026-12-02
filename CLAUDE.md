@@ -20,11 +20,15 @@ Site vitrine pour la location du Chalet Jostedalen a Saint-Sorlin d'Arves (Savoi
 │   ├── fr.json             # Traductions FR
 │   ├── en.json             # Traductions EN
 │   ├── nl.json             # Traductions NL
-│   └── de.json             # Traductions DE
+│   ├── de.json             # Traductions DE
+│   ├── it.json             # Traductions IT
+│   └── es.json             # Traductions ES
 ├── index.html              # GENERE (FR, defaut)
 ├── en/index.html           # GENERE
 ├── nl/index.html           # GENERE
 ├── de/index.html           # GENERE
+├── it/index.html           # GENERE
+├── es/index.html           # GENERE
 ├── css/creative.css        # Styles custom
 ├── js/creative.js          # JS custom (smooth scroll, navbar scroll, animations)
 ├── js/lang-switcher.js     # Detection langue + dropdown navbar
@@ -48,18 +52,18 @@ Site vitrine pour la location du Chalet Jostedalen a Saint-Sorlin d'Arves (Savoi
 
 ## Multilingual
 
-Le site est disponible en 4 langues : FR (defaut), EN, NL, DE.
+Le site est disponible en 6 langues : FR (defaut), EN, NL, DE, IT, ES.
 
 ### Architecture
 - `src/template.html` : template HTML avec `{{placeholders}}`
 - `src/llms-template.txt` : template llms.txt avec `{{placeholders}}`
-- `lang/fr.json`, `lang/en.json`, `lang/nl.json`, `lang/de.json` : traductions (~155 cles)
+- `lang/{fr,en,nl,de,it,es}.json` : traductions (~450 cles)
 - `build.py` : script de generation (Python 3, stdlib only)
 - `js/lang-switcher.js` : detection langue navigateur + dropdown navbar
 
 ### Fichiers generes (NE PAS MODIFIER A LA MAIN)
 - `index.html` (FR, defaut)
-- `en/index.html`, `nl/index.html`, `de/index.html`
+- `en/index.html`, `nl/index.html`, `de/index.html`, `it/index.html`, `es/index.html`
 - `llms.txt` (FR), `en/llms.txt`, `nl/llms.txt`, `de/llms.txt`
 - `sitemap.xml`
 
@@ -67,12 +71,12 @@ Le site est disponible en 4 langues : FR (defaut), EN, NL, DE.
 1. Modifier le contenu dans `lang/*.json`
 2. Modifier la structure dans `src/template.html` ou `src/llms-template.txt`
 3. Lancer `python3 build.py`
-4. Verifier sur `http://localhost:8080/` et `/en/`, `/nl/`, `/de/`
+4. Verifier sur `http://localhost:8080/` et `/en/`, `/nl/`, `/de/`, `/it/`, `/es/`
 5. Commit les fichiers generes
 
 ### Ajouter une langue
 1. Creer `lang/xx.json` (copier `lang/fr.json` et traduire)
-2. Ajouter `"xx"` dans `LANGUAGES` dans `build.py`
+2. Ajouter `"xx"` dans `LANGUAGES` dans `build.py`, dans `SUPPORTED_LANGS` + `LANG_NAMES` de `js/lang-switcher.js`, dans `src/404-template.html`, et le nom de chaque saison dans `data/tarifs.json`
 3. Ajouter le lien dans le dropdown de `src/template.html`
 4. Lancer `python3 build.py`
 
@@ -89,8 +93,8 @@ Le site est disponible en 4 langues : FR (defaut), EN, NL, DE.
 
 ## Important Notes
 - Les SRI integrity hashes des CDN doivent correspondre exactement aux fichiers servis. Toujours verifier avec `openssl dgst -sha384 -binary <file> | openssl base64 -A` en cas de doute.
-- Le site est en francais (langue par defaut), avec versions EN, NL, DE.
-- **TOUJOURS propager les traductions** : toute modification dans un fichier `lang/*.json` doit etre repercutee dans les 3 autres fichiers de langue. Ne jamais modifier un seul fichier sans mettre a jour les autres.
-- **Messages de contact/reservation predefinis** (WhatsApp, SMS/iMessage, email envoyes au proprietaire) : en **francais pour `fr.json`** et en **anglais pour toutes les autres langues** (`en.json`, `nl.json`, `de.json`). Cles concernees : `contact_whatsapp_message`, `contact_sms_message`, `tarifs_book_msg`.
+- Le site est en francais (langue par defaut), avec versions EN, NL, DE, IT, ES.
+- **TOUJOURS propager les traductions** : toute modification dans un fichier `lang/*.json` doit etre repercutee dans tous les autres fichiers de langue. Ne jamais modifier un seul fichier sans mettre a jour les autres.
+- **Messages de contact/reservation predefinis** (WhatsApp, SMS/iMessage, email envoyes au proprietaire) : en **francais pour `fr.json`** et en **anglais pour toutes les autres langues** (`en.json`, `nl.json`, `de.json`, `it.json`, `es.json`). Cles concernees : `contact_whatsapp_message`, `contact_sms_message`, `contact_email_subject`, `contact_email_body`, `tarifs_book_msg`, `tarifs_email_subject`, `tarifs_email_body`, `tarifs_range_msg`, `tarifs_range_email_subject`.
 - **Messages de partage predefinis** (partage vers proches de l'utilisateur) : restent dans la **langue d'origine** de chaque fichier. Cles concernees : `share_text`, `share_email_subject`, `share_email_body`.
 - **Donnees structurees (JSON-LD)** : ne jamais inventer ou deviner des URLs dans le JSON-LD. Si une URL semble obsolete ou inconnue, demander confirmation a l'utilisateur avant de l'inclure.
