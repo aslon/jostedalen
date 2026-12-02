@@ -7,6 +7,7 @@ from lang/*.json, and generates static HTML pages + sitemap.xml.
 Usage: python3 build.py
 """
 
+import hashlib
 import json
 import os
 import re
@@ -231,7 +232,9 @@ def bundle_js():
     dst = os.path.join(BASE_DIR, "js", "app.min.js")
     with open(dst, "w", encoding="utf-8") as f:
         f.write(bundle)
-    print(f"  Bundled {len(js_order)} JS files -> app.min.js ({len(bundle)} bytes)")
+    version = hashlib.sha256(bundle.encode("utf-8")).hexdigest()[:8]
+    print(f"  Bundled {len(js_order)} JS files -> app.min.js ({len(bundle)} bytes, v={version})")
+    return version
 
 
 def build_inline_css():
@@ -256,8 +259,8 @@ def main():
     print("  Minifying assets...")
     minify_assets()
 
-    # Bundle all JS into single file
-    bundle_js()
+    # Bundle all JS into single file (version = content hash, for cache busting)
+    js_version = bundle_js()
 
     # Build inline CSS (critical Bootstrap + creative)
     inline_css = build_inline_css()
@@ -279,6 +282,9 @@ def main():
 
         # Inject inline CSS (done via string replace to avoid regex issues with CSS content)
         html = html.replace("/* {{inline_css}} */", inline_css)
+
+        # Cache busting: the URL changes whenever the JS bundle content changes
+        html = html.replace('src="/js/app.min.js"', f'src="/js/app.min.js?v={js_version}"')
 
         # Minify HTML (collapse whitespace between tags)
         raw_size = len(html)

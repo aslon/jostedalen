@@ -84,7 +84,8 @@ Le site est disponible en 4 langues : FR (defaut), EN, NL, DE.
 ## Commands
 - Serveur local: `python3 -m http.server 8080`
 - Build multilangue: `python3 build.py`
-- Tests (tableau tarifs + format `data/tarifs.json`): `node --test tests/*.test.js`
+- Tests (tableau tarifs, format `data/tarifs.json`, cache busting du build): `node --test tests/*.test.js` (après `python3 build.py`)
+- Cache busting : `build.py` ajoute `?v=<hash>` à `/js/app.min.js` dans les pages générées (GitHub Pages met les assets en cache 10 min)
 
 ## Important Notes
 - Les SRI integrity hashes des CDN doivent correspondre exactement aux fichiers servis. Toujours verifier avec `openssl dgst -sha384 -binary <file> | openssl base64 -A` en cas de doute.
