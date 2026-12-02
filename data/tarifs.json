@@ -10,7 +10,7 @@
       ["2027-01-16", "2027-01-23", 4090, null, "option"],
       ["2027-01-16", "2027-01-23", null]
     ],
-    "price_range": "optionnel par saison : [min, max] = affiche une ligne Tarifs de min a max / semaine (weeks peut etre vide)",
+    "price_range": "optionnel par saison : [min, max] = affiche une ligne Tarifs de min a max / semaine + Nous contacter et boutons de contact (weeks peut etre vide)",
     "attention": "ne jamais mettre de texte a la place du prix, cela casse l'affichage du tableau"
   },
   "seasons": [
@@ -48,23 +48,11 @@
         "fr": "\u00c9T\u00c9 2027",
         "en": "SUMMER 2027",
         "nl": "ZOMER 2027",
-        "de": "SOMMER 2027"
+        "de": "SOMMER 2027",
+        "it": "ESTATE 2027"
       },
-      "weeks": [
-        ["2027-06-05", "2027-06-12", null],
-        ["2027-06-12", "2027-06-19", null],
-        ["2027-06-19", "2027-06-26", null],
-        ["2027-06-26", "2027-07-03", null],
-        ["2027-07-03", "2027-07-10", null],
-        ["2027-07-10", "2027-07-17", null],
-        ["2027-07-17", "2027-07-24", null],
-        ["2027-07-24", "2027-07-31", null],
-        ["2027-07-31", "2027-08-07", null],
-        ["2027-08-07", "2027-08-14", null],
-        ["2027-08-14", "2027-08-21", null],
-        ["2027-08-21", "2027-08-28", null],
-        ["2027-08-28", "2027-09-04", null]
-      ]
+      "price_range": [1990, 2990],
+      "weeks": []
     },
     {
       "name": {

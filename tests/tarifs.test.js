@@ -21,6 +21,9 @@ const LABELS = {
     'data-label-email-subject': 'Demande du {start} au {end}',
     'data-label-email-body': 'Bonjour {start} {end}',
     'data-label-range': 'Tarifs de {min} à {max} / semaine',
+    'data-label-range-contact': 'Nous contacter',
+    'data-label-range-msg': 'Infos saison {season}',
+    'data-label-range-email-subject': 'Demande {season}',
     'data-label-comment-option': 'Option en cours',
 };
 
@@ -58,6 +61,14 @@ test('price_range affiche une ligne de fourchette de prix', async () => {
     assert.match(html, /class="tarif-range"/);
     assert.match(html, /Tarifs de 1\.990 € à 6\.390 € \/ semaine/);
     assert.doesNotMatch(html, /tarif-reserved/);
+});
+
+test('price_range affiche Nous contacter + boutons avec message de saison', async () => {
+    const html = await render({ seasons: [season({ price_range: [1990, 2990] })] });
+    assert.match(html, /class="tarif-range-contact">Nous contacter</);
+    assert.match(html, /wa\.me\/\?text=Infos%20saison%20HIVER%20TEST/);
+    assert.match(html, /sms:\+&body=Infos%20saison%20HIVER%20TEST/);
+    assert.match(html, /data-es="Demande%20HIVER%20TEST"/);
 });
 
 test('price_range fonctionne sans clé weeks', async () => {

@@ -12,6 +12,9 @@
     var labelFootnote = container.getAttribute('data-label-footnote');
     var labelTo = container.getAttribute('data-label-to');
     var labelRange = container.getAttribute('data-label-range');
+    var labelRangeContact = container.getAttribute('data-label-range-contact');
+    var labelRangeMsg = container.getAttribute('data-label-range-msg');
+    var labelRangeEmailSubject = container.getAttribute('data-label-range-email-subject');
     var labelEmailSubject = container.getAttribute('data-label-email-subject');
     var labelEmailBody = container.getAttribute('data-label-email-body');
 
@@ -35,6 +38,17 @@
         return labelBookMsg.replace('{start}', formatDate(start)).replace('{end}', formatDate(end));
     }
 
+    // Cellule avec les boutons WhatsApp / SMS / email pre-remplis
+    function contactCell(msg, emailSubject, emailBody) {
+        var enc = encodeURIComponent(msg);
+        var ph = window._phone || '';
+        return '<td class="tarif-book">'
+            + '<a href="https://wa.me/' + ph + '?text=' + enc + '" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>'
+            + '<a href="sms:+' + ph + '&body=' + enc + '" aria-label="SMS"><i class="bi bi-chat-dots"></i></a>'
+            + '<a href="#" class="obfuscated-email" data-eu="Y2hhbGV0Lmpvc3RlZGFsZW4=" data-ed="Z21haWwuY29t" data-es="' + encodeURIComponent(emailSubject) + '" data-eb="' + encodeURIComponent(emailBody) + '" aria-label="Email"><i class="bi bi-envelope"></i></a>'
+            + '</td>';
+    }
+
     function render(data) {
         var html = '';
         data.seasons.forEach(function (season, idx) {
@@ -48,9 +62,15 @@
             html += '</thead>';
             html += '<tbody>';
             if (season.price_range && labelRange) {
-                html += '<tr class="tarif-available"><td colspan="7" class="tarif-range">'
+                // Nom de saison pour le message au proprietaire : FR sur le site FR, EN sinon
+                var msgSeason = lang === 'fr' ? season.name.fr : (season.name.en || season.name.fr);
+                var rangeMsg = (labelRangeMsg || '').replace('{season}', msgSeason);
+                html += '<tr class="tarif-available tarif-range-row"><td colspan="6" class="tarif-range">'
                     + labelRange.replace('{min}', formatPrice(season.price_range[0])).replace('{max}', formatPrice(season.price_range[1]))
-                    + '</td></tr>';
+                    + (labelRangeContact ? '<span class="tarif-range-contact">' + labelRangeContact + '</span>' : '')
+                    + '</td>'
+                    + contactCell(rangeMsg, (labelRangeEmailSubject || '').replace('{season}', msgSeason), rangeMsg)
+                    + '</tr>';
             }
             (season.weeks || []).forEach(function (week) {
                 var start = week[0];
@@ -77,13 +97,11 @@
                 var bookCell = '';
                 var bookPrice = promo !== null ? promo : price;
                 if (price !== null) {
-                    var msg = encodeURIComponent(buildBookMsg(start, end));
-                    var ph = window._phone || '';
-                    bookCell = '<td class="tarif-book">'
-                        + '<a href="https://wa.me/' + ph + '?text=' + msg + '" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>'
-                        + '<a href="sms:+' + ph + '&body=' + msg + '" aria-label="SMS"><i class="bi bi-chat-dots"></i></a>'
-                        + '<a href="#" class="obfuscated-email" data-eu="Y2hhbGV0Lmpvc3RlZGFsZW4=" data-ed="Z21haWwuY29t" data-es="' + encodeURIComponent(labelEmailSubject.replace('{start}', formatDate(start)).replace('{end}', formatDate(end))) + '" data-eb="' + encodeURIComponent(labelEmailBody.replace('{start}', formatDate(start)).replace('{end}', formatDate(end))) + '" aria-label="Email"><i class="bi bi-envelope"></i></a>'
-                        + '</td>';
+                    bookCell = contactCell(
+                        buildBookMsg(start, end),
+                        labelEmailSubject.replace('{start}', formatDate(start)).replace('{end}', formatDate(end)),
+                        labelEmailBody.replace('{start}', formatDate(start)).replace('{end}', formatDate(end))
+                    );
                 } else {
                     bookCell = '<td></td>';
                 }

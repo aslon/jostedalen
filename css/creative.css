@@ -1580,3 +1580,23 @@ body {
     font-size: 17px;
     padding: 16px 8px;
 }
+.tarif-range-contact {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #D4924B;
+    letter-spacing: 0.5px;
+}
+.tarifs-table td.tarif-range {
+    white-space: normal;
+}
+@media (max-width: 575.98px) {
+    .tarifs-table .tarif-range {
+        font-size: 14px;
+        padding: 12px 6px;
+    }
+    .tarif-range-row .tarif-book {
+        gap: 8px;
+    }
+}
