@@ -225,11 +225,37 @@ Toutes les clés commençant par `llms_` sont utilisées dans le fichier `llms.t
 
 ## Consentement cookies (GDPR)
 
-Le bandeau de consentement est géré par `js/cookie-consent.js`. Par défaut, **aucun script de tracking** (GTM, GA4, Meta Pixel) n'est chargé. GTM ne se charge que si l'utilisateur clique "Accepter".
+Le bandeau de consentement est géré par `js/cookie-consent.js` (markup dans `src/template.html`). Par défaut, **aucun script de tracking** (GTM, GA4, Meta Pixel) n'est chargé. GTM (`meta[name="gtm-id"]`) ne se charge que si la catégorie « analytiques » est acceptée.
 
-- Préférence stockée dans `localStorage` (`chalet_cookie_consent`)
-- Expiration : 6 mois
-- Clés de traduction : `cookie_message`, `cookie_accept`, `cookie_reject`, `cookie_learn_more`
+### Fonctionnement (2 écrans)
+
+1. **Écran principal** : texte RGPD + 3 actions
+   - « Continuer sans accepter › » (lien en haut à droite) → `analytics: false`
+   - « Personnaliser vos choix » → ouvre l'écran 2
+   - « Tout accepter » → `analytics: true`
+2. **Écran de personnalisation** : une ligne par catégorie avec un interrupteur
+   - Cookies nécessaires : toujours actifs (interrupteur désactivé)
+   - Cookies analytiques : activés par défaut, modifiables
+   - « Enregistrer mes choix » → enregistre l'état de l'interrupteur
+
+### Stockage
+
+- `localStorage`, clé `chalet_cookie_consent`
+- Format : `{ "categories": { "analytics": true|false }, "timestamp": ... }` — extensible pour de futures catégories
+- Expiration : 180 jours (6 mois), puis le bandeau réapparaît
+
+### Clés de traduction
+
+| Clé | Contenu |
+|-----|---------|
+| `cookie_message` | Texte RGPD de l'écran principal |
+| `cookie_reject` | « Continuer sans accepter » |
+| `cookie_configure` | « Personnaliser vos choix » |
+| `cookie_accept` | « Tout accepter » |
+| `cookie_config_title` | Titre de l'écran de personnalisation |
+| `cookie_necessary`, `cookie_necessary_desc` | Catégorie cookies nécessaires |
+| `cookie_analytics`, `cookie_analytics_desc` | Catégorie cookies analytiques |
+| `cookie_save` | « Enregistrer mes choix » |
 
 ## Configurer le Meta Pixel (Facebook) dans GTM
 
